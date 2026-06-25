@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* ── Design tokens ── */
+:root {
+  color-scheme: dark;
+  --color-ink: #0a0a0e;
+  --color-ink-2: #111118;
+  --color-paper: #ecece4;
+  --color-dim: #84848e;
+  --color-accent: #c8f031;
+  --color-amber: #e8a33d;
+  --color-azure: #5cc6e8;
+  --color-danger: #e36d5d;
+  --color-line: #ecece41f;
+  --color-acid: #c8f031;
+  --color-night: #0a0a0e;
+  --grid-line: #ecece409;
+  --stroke-faint: #ecece42e;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f2f1e9;
+  --color-ink-2: #eae9e0;
+  --color-paper: #14141a;
+  --color-dim: #5e5e68;
+  --color-accent: #647d00;
+  --color-amber: #a4690f;
+  --color-azure: #2c7e9e;
+  --color-danger: #bf4434;
+  --color-line: #14141a29;
+  --grid-line: #14141a0e;
+  --stroke-faint: #14141a29;
+}
+
+/* ── Theme shortcuts ── */
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-paper: var(--color-paper);
+  --color-dim: var(--color-dim);
+  --color-accent: var(--color-accent);
+  --color-amber: var(--color-amber);
+  --color-azure: var(--color-azure);
+  --color-danger: var(--color-danger);
+  --color-line: var(--color-line);
+  --color-acid: var(--color-acid);
+  --color-night: var(--color-night);
+  --font-display: "JetBrains Mono", "PingFang SC", "Hiragino Sans GB", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.45s, color 0.45s;
+}
+
+::selection {
+  background: var(--color-acid);
+  color: var(--color-night);
+}
+
+/* ── Blueprint grid ── */
+.bg-blueprint {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Animation: breathe dot ── */
+@keyframes breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.82); }
+}
+.dot-breathe { animation: 1.8s ease-in-out infinite breathe; }
+
+/* ── Animation: answer win (correct) ── */
+@keyframes answer-win {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+.answer-win { animation: answer-win 0.4s ease-out; }
+
+/* ── Animation: answer lose ring (wrong) ── */
+@keyframes picked-ring {
+  0%   { box-shadow: 0 0 0 0 var(--color-danger); }
+  50%  { box-shadow: 0 0 0 3px var(--color-danger); }
+  100% { box-shadow: 0 0 0 0 var(--color-danger); }
+}
+.picked-ring { animation: picked-ring 0.5s ease-out 2; }
+
+/* ── Animation: fade up reveal ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Custom range slider ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  height: 1.5rem;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--color-line);
+  height: 2px;
+  border-radius: 1px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-acid);
+  box-shadow: 0 0 12px 3px var(--color-acid);
+}
+input[type="range"]::-moz-range-track {
+  background: var(--color-line);
+  height: 2px;
+}
+input[type="range"]::-moz-range-thumb {
+  border: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-acid);
+  box-shadow: 0 0 12px 3px var(--color-acid);
+}
+
+/* ── Ripple effect on option hover ── */
+.option-card {
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dot-breathe { animation: none; }
+  .answer-win { animation: none; }
+  .picked-ring { animation: none; }
+}
